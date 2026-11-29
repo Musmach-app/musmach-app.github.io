@@ -57,7 +57,7 @@ footer a{color:var(--mute)}
     <div class="f"><label for="track">מקצוע</label>
       <select id="track" name="track">
         <option value="nursing">סיעוד</option><option value="medicine">רפואה</option><option value="physio">פיזיותרפיה</option>
-        <option value="ot">ריפוי בעיסוק</option><option value="radiography">דימות רפואי</option><option value="optometry">אופטומטריה</option>
+        <option value="ot">ריפוי בעיסוק</option><option value="radiography">דימות רפואי</option><option value="optometry">אופטומטריה – עיוני</option><option value="optometry_prac">אופטומטריה – מעשי</option>
       </select></div>
     <div class="plans" id="plans" role="radiogroup" aria-label="מנוי"></div>
   </div>
@@ -96,6 +96,7 @@ var tr=$("track");if(q.get("t")&&tr.querySelector('option[value="'+q.get("t")+'"
 function draw(){var t=P[tr.value]||P.other,want=q.get("p"),keys=Object.keys(t),sel=t[want]?want:(t.m3?"m3":keys[0]);
 $("plans").innerHTML=keys.map(function(k){return '<label class="plan"><input type="radio" name="plan" value="'+k+'"'+(k===sel?" checked":"")+'><b>'+L[k]+(k==="m5"?' <small style="color:#1546B8">· הכי משתלם</small>':'')+'</b><span class="pr">'+t[k]+' ₪</span></label>'}).join("")}
 tr.onchange=draw;draw();
+if(q.get("e")&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q.get("e")))$("em").value=q.get("e");
 function bad(m,el){var e=$("er");e.textContent=m;e.hidden=false;if(el)el.focus()}
 $("fm").onsubmit=function(ev){ev.preventDefault();$("er").hidden=true;
   var fn=$("fn").value.trim(),ln=$("ln").value.trim(),ph=$("ph").value.replace(/\D/g,""),em=$("em").value.trim(),pl=(document.querySelector('input[name=plan]:checked')||{}).value;
