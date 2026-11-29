@@ -110,6 +110,7 @@ $("fm").onsubmit=function(ev){ev.preventDefault();$("er").hidden=true;
     if(d&&d.url){location.href=d.url;return}
     b.disabled=false;b.textContent="לתשלום";
     if(d&&d.error==="rate")bad("יותר מדי ניסיונות. נסו שוב בעוד שעה.");
+    else if(d&&d.error==="blocked")bad("לא ניתן להשלים את הרכישה באתר. לפרטים נא ליצור קשר בוואטסאפ 050-502-3423.");
     else bad("התשלום בכרטיס אשראי עוד לא זמין. אפשר לרכוש מנוי בוואטסאפ 050-502-3423.");
   }).catch(function(){b.disabled=false;b.textContent="לתשלום";bad("אין חיבור. נסו שוב.")})};
 })();
