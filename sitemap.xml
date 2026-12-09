@@ -48,5 +48,16 @@
   <url><loc>https://musmach.co.il/physio/orthopedics/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://musmach.co.il/radiography/physics/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://musmach.co.il/nursing/licensing-exam-2027/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://musmach.co.il/medicine/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://musmach.co.il/physio/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://musmach.co.il/ot/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://musmach.co.il/radiography/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://musmach.co.il/optometry/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://musmach.co.il/ar/nursing/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://musmach.co.il/ar/medicine/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://musmach.co.il/ar/physio/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://musmach.co.il/ar/ot/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://musmach.co.il/ar/radiography/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://musmach.co.il/ar/optometry/licensing-exam-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://musmach.co.il/en/medicine/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

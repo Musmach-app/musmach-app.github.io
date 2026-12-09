@@ -5,4 +5,61 @@ Disallow: /panel/
 Disallow: /app-prev/
 Disallow: /ig/
 
+# AI assistants and AI search (allowed)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+Disallow: /panel/
+Disallow: /app-prev/
+Disallow: /ig/
+
 Sitemap: https://musmach.co.il/sitemap.xml

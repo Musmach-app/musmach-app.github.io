@@ -1,0 +1,43 @@
+# Musmach (מוסמך)
+
+> Musmach is an Israeli exam-prep app and website for the Israeli Ministry of Health licensing exams (מבחני הרישוי של משרד הבריאות) in the health professions. Every question has a full explanation of why the correct answer is right and why each other option is wrong, in Hebrew and English. Website: https://musmach.co.il · iPhone app: "מוסמך" on the App Store · Web app: https://musmach.co.il/app/
+
+## What it covers
+- Nursing (סיעוד, registered nurse licensing exam): about 4,100 practice questions by topic and 22 practice exams written in the style of past exams (2013–2024).
+- Medicine (רפואה, the Israeli Medical Association licensing exam, stage A and stage B): about 4,300 questions, including past exams from 2021–2026 with answers per the official key.
+- Physiotherapy (פיזיותרפיה): about 3,400 questions.
+- Optometry (אופטומטריה), theory and practical stations: about 4,350 questions and 32 past-exam sets.
+- Occupational therapy (ריפוי בעיסוק): about 2,700 questions, including 240 past-exam reconstruction questions.
+- Medical imaging / radiography (דימות רפואי): about 2,000 questions.
+
+## Key facts
+- The first 30 questions are free, no credit card needed.
+- Paid plans are one-time payments (no auto-renewal on the website): 2, 3 or 5 months. Medicine: 249 / 329 / 449 ILS. Other professions: 199 / 249 / 349 ILS.
+- Features: practice by topic, full timed exams, past-exam reconstructions, "my mistakes" review, progress by topic, Hebrew and English.
+- Questions and explanations are checked against the standard textbooks and the Ministry of Health syllabus for each profession.
+
+## Exam information pages
+- [Nursing licensing exam 2027: dates, structure, passing score](https://musmach.co.il/nursing/licensing-exam-2027/)
+- [Medicine licensing exam (IMA) 2027](https://musmach.co.il/medicine/licensing-exam-2027/)
+- [Physiotherapy licensing exam 2027](https://musmach.co.il/physio/licensing-exam-2027/)
+- [Occupational therapy licensing exam 2027](https://musmach.co.il/ot/licensing-exam-2027/)
+- [Medical imaging licensing exam 2027](https://musmach.co.il/radiography/licensing-exam-2027/)
+- [Optometry licensing exam 2027](https://musmach.co.il/optometry/licensing-exam-2027/)
+- [Nursing](https://musmach.co.il/nursing/)
+- [Medicine](https://musmach.co.il/medicine/)
+- [Physiotherapy](https://musmach.co.il/physio/)
+- [Occupational therapy](https://musmach.co.il/ot/)
+- [Medical imaging](https://musmach.co.il/radiography/)
+- [Optometry](https://musmach.co.il/optometry/)
+- [Optometry practical exam](https://musmach.co.il/optometry-practical/)
+
+## Arabic exam information pages
+- [Nursing licensing exam 2027 (Arabic)](https://musmach.co.il/ar/nursing/licensing-exam-2027/)
+- [Medicine licensing exam (IMA) 2027 (Arabic)](https://musmach.co.il/ar/medicine/licensing-exam-2027/)
+- [Physiotherapy licensing exam 2027 (Arabic)](https://musmach.co.il/ar/physio/licensing-exam-2027/)
+- [Occupational therapy licensing exam 2027 (Arabic)](https://musmach.co.il/ar/ot/licensing-exam-2027/)
+- [Medical imaging licensing exam 2027 (Arabic)](https://musmach.co.il/ar/radiography/licensing-exam-2027/)
+- [Optometry licensing exam 2027 (Arabic)](https://musmach.co.il/ar/optometry/licensing-exam-2027/)
+
+## Contact
+- Website: https://musmach.co.il
