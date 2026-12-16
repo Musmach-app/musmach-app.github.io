@@ -31,7 +31,7 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .plan{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
 .plan input{width:20px;height:20px;accent-color:var(--acc2)}
 .plan b{flex:1}
-.plan .pr{font-weight:800;font-size:20px}
+.plan .pr{font-weight:800;font-size:20px}.plan .old{color:var(--mute);text-decoration:line-through;font-weight:500;font-size:15px;margin-inline-end:6px}
 .plan:has(input:checked){border-color:var(--acc2);background:#F1F6FF}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px}
 .chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc2);flex:none}
@@ -49,7 +49,7 @@ footer a{color:var(--mute)}
 <div class="top"><div class="w"><a class="logo" href="/">מוסמך</a><a href="/" style="color:#fff;font-size:15px">חזרה לאתר</a></div></div>
 <main class="w">
 <h1>רכישת מנוי</h1>
-<p class="sub">תשלום אחד בכרטיס אשראי, בלי חידוש אוטומטי.</p>
+<p class="sub">תשלום אחד בכרטיס אשראי, לכל תקופת המנוי.</p>
 <div id="res"></div>
 <form id="fm" novalidate>
   <div class="card">
@@ -60,6 +60,9 @@ footer a{color:var(--mute)}
         <option value="ot">ריפוי בעיסוק</option><option value="radiography">דימות רפואי</option><option value="optometry">אופטומטריה – עיוני</option><option value="optometry_prac">אופטומטריה – מעשי</option>
       </select></div>
     <div class="plans" id="plans" role="radiogroup" aria-label="מנוי"></div>
+    <div class="f" style="margin:16px 0 0"><label for="cd">קוד הנחה (אם יש)</label>
+      <div style="display:flex;gap:8px"><input id="cd" type="text" dir="ltr" autocomplete="off" style="text-transform:uppercase"><button type="button" id="cda" style="font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 18px;cursor:pointer">הפעלה</button></div>
+      <div id="cdm" style="font-size:15px;margin-top:6px" hidden></div></div>
   </div>
   <div class="card">
     <h2>2. פרטים אישיים</h2>
@@ -93,9 +96,21 @@ var res=$("res");
 if(q.get("ok")){res.innerHTML='<div class="msg ok"><b>התשלום התקבל, תודה!</b><br>המנוי יופעל בחשבון שלך תוך זמן קצר, והקבלה נשלחה למייל. אפשר <a href="/app/?login=1">להיכנס לאפליקציה</a>.</div>';$("fm").hidden=true;return}
 if(q.get("fail"))res.innerHTML='<div class="msg bad">התשלום לא הושלם ולא חויבת. אפשר לנסות שוב.</div>';
 var tr=$("track");if(q.get("t")&&tr.querySelector('option[value="'+q.get("t")+'"]'))tr.value=q.get("t");
-function draw(){var t=P[tr.value]||P.other,want=q.get("p"),keys=Object.keys(t),sel=t[want]?want:(t.m3?"m3":keys[0]);
-$("plans").innerHTML=keys.map(function(k){return '<label class="plan"><input type="radio" name="plan" value="'+k+'"'+(k===sel?" checked":"")+'><b>'+L[k]+(k==="m5"?' <small style="color:#1546B8">· הכי משתלם</small>':'')+'</b><span class="pr">'+t[k]+' ₪</span></label>'}).join("")}
+var PCT=0,CODE="";
+function price(n){return PCT?Math.round(n*(100-PCT)/100):n}
+function draw(){var t=P[tr.value]||P.other,cur=(document.querySelector('input[name=plan]:checked')||{}).value,want=cur||q.get("p"),keys=Object.keys(t),sel=t[want]?want:(t.m3?"m3":keys[0]);
+$("plans").innerHTML=keys.map(function(k){return '<label class="plan"><input type="radio" name="plan" value="'+k+'"'+(k===sel?" checked":"")+'><b>'+L[k]+(k==="m5"?' <small style="color:#1546B8">· הכי משתלם</small>':'')+'</b><span class="pr">'+(PCT?'<span class="old">'+t[k]+' ₪</span>':'')+price(t[k])+' ₪</span></label>'}).join("")}
 tr.onchange=draw;draw();
+function applyCode(c,quiet){c=String(c||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");var m=$("cdm");if(!c){PCT=0;CODE="";m.hidden=true;draw();return}
+  fetch("https://bbslhbcmfjfjbvqqcebg.supabase.co/rest/v1/rpc/coupon_check",{method:"POST",headers:{"content-type":"application/json",apikey:"sb_publishable_-PUr33K468fu-ywZehsbZQ_QBQnHeQX"},body:JSON.stringify({p_code:c})})
+  .then(function(r){return r.json()}).then(function(v){var n=Number(v);m.hidden=false;
+    if(n>0){PCT=n;CODE=c;m.style.color="var(--ok)";m.textContent="הקוד הופעל: "+n+"% הנחה";}
+    else{PCT=0;CODE="";m.style.color="var(--bad)";m.textContent="הקוד לא תקף";}
+    draw()}).catch(function(){})}
+$("cda").onclick=function(){applyCode($("cd").value)};
+$("cd").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();applyCode($("cd").value)}};
+var saved="";try{var sv=JSON.parse(localStorage.getItem("musmach_code")||"null");if(sv&&sv.c&&Date.now()-sv.t<14*864e5)saved=sv.c}catch(e){}
+var qc=q.get("code")||saved;if(qc){$("cd").value=qc.toUpperCase();applyCode(qc,1)}
 if(q.get("e")&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q.get("e")))$("em").value=q.get("e");
 function bad(m,el){var e=$("er");e.textContent=m;e.hidden=false;if(el)el.focus()}
 $("fm").onsubmit=function(ev){ev.preventDefault();$("er").hidden=true;
@@ -105,11 +120,12 @@ $("fm").onsubmit=function(ev){ev.preventDefault();$("er").hidden=true;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad("נא למלא כתובת מייל תקינה",$("em"));
   if(!$("tc").checked)return bad("יש לאשר את התקנון כדי להמשיך",$("tc"));
   var b=$("go");b.disabled=true;b.textContent="מעבירים לתשלום…";
-  fetch(FN,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({first_name:fn,last_name:ln,phone:ph,country:$("co").value,email:em,track:tr.value,plan:pl,terms:true})})
+  fetch(FN,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({first_name:fn,last_name:ln,phone:ph,country:$("co").value,email:em,track:tr.value,plan:pl,terms:true,code:CODE||undefined})})
   .then(function(r){return r.json().catch(function(){return{}})}).then(function(d){
     if(d&&d.url){location.href=d.url;return}
     b.disabled=false;b.textContent="לתשלום";
-    if(d&&d.error==="rate")bad("יותר מדי ניסיונות. נסו שוב בעוד שעה.");
+    if(d&&d.error==="code"){PCT=0;CODE="";draw();bad("קוד ההנחה לא תקף. אפשר להמשיך בלי קוד או לנסות קוד אחר.",$("cd"))}
+    else if(d&&d.error==="rate")bad("יותר מדי ניסיונות. נסו שוב בעוד שעה.");
     else if(d&&d.error==="blocked")bad("לא ניתן להשלים את הרכישה באתר. לפרטים נא ליצור קשר בוואטסאפ 050-502-3423.");
     else bad("התשלום בכרטיס אשראי עוד לא זמין. אפשר לרכוש מנוי בוואטסאפ 050-502-3423.");
   }).catch(function(){b.disabled=false;b.textContent="לתשלום";bad("אין חיבור. נסו שוב.")})};

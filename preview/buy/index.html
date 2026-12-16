@@ -109,7 +109,8 @@ function applyCode(c,quiet){c=String(c||"").trim().toUpperCase().replace(/[^A-Z0
     draw()}).catch(function(){})}
 $("cda").onclick=function(){applyCode($("cd").value)};
 $("cd").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();applyCode($("cd").value)}};
-if(q.get("code")){$("cd").value=q.get("code").toUpperCase();applyCode(q.get("code"),1)}
+var saved="";try{var sv=JSON.parse(localStorage.getItem("musmach_code")||"null");if(sv&&sv.c&&Date.now()-sv.t<14*864e5)saved=sv.c}catch(e){}
+var qc=q.get("code")||saved;if(qc){$("cd").value=qc.toUpperCase();applyCode(qc,1)}
 if(q.get("e")&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q.get("e")))$("em").value=q.get("e");
 function bad(m,el){var e=$("er");e.textContent=m;e.hidden=false;if(el)el.focus()}
 $("fm").onsubmit=function(ev){ev.preventDefault();$("er").hidden=true;
