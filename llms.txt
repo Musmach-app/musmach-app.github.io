@@ -4,7 +4,7 @@
 
 ## What it covers
 - Nursing (סיעוד, registered nurse licensing exam): about 4,100 practice questions by topic and 22 practice exams written in the style of past exams (2013–2024).
-- Medicine (רפואה, the Israeli Medical Association licensing exam, stage A and stage B): about 4,300 questions, including past exams from 2021–2026 with answers per the official key.
+- Medicine (רפואה, the Israeli Medical Association licensing exam, stage A and stage B): about 4,300 questions, including reconstructions of 22 past exams (stage A and B from 11 exam dates, January 2021 to October 2026, 2,224 questions) with answers per the official key.
 - Physiotherapy (פיזיותרפיה): about 3,400 questions.
 - Optometry (אופטומטריה), theory and practical stations: about 4,350 questions and 32 past-exam sets.
 - Occupational therapy (ריפוי בעיסוק): about 3,000 questions, including 431 past-exam reconstruction questions.
