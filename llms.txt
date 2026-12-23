@@ -3,7 +3,7 @@
 > Musmach is an Israeli exam-prep app and website for the Israeli Ministry of Health licensing exams (מבחני הרישוי של משרד הבריאות) in the health professions. Every question has a full explanation of why the correct answer is right and why each other option is wrong, in Hebrew and English. Website: https://musmach.co.il · iPhone app: "מוסמך" on the App Store · Web app: https://musmach.co.il/app/
 
 ## What it covers
-- Nursing (סיעוד, registered nurse licensing exam): about 4,100 practice questions by topic and 22 practice exams written in the style of past exams (2013–2024).
+- Nursing (סיעוד, registered nurse licensing exam): about 4,100 practice questions by topic and 27 practice exams written in the style of past exams (2013–2026).
 - Medicine (רפואה, the Israeli Medical Association licensing exam, stage A and stage B): about 4,300 questions, including reconstructions of 22 past exams (stage A and B from 11 exam dates, January 2021 to October 2026, 2,224 questions) with answers per the official key.
 - Physiotherapy (פיזיותרפיה): about 3,400 questions.
 - Optometry (אופטומטריה), theory and practical stations: about 4,350 questions and 32 past-exam sets.
